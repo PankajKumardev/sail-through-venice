@@ -1,0 +1,15 @@
+// Model review bench: /dev/viewer.html?m=/src/models/gondola.js&f=buildGondola&cam=x,y,z&at=x,y,z&fov=35&hour=19&w=1400&h=800&anim=1.5&ground=1
+import * as THREE from 'three';
+import { G } from '../src/render/globals.js'; import { loadTextures } from '../src/render/textures.js'; import { Sky } from '../src/render/sky.js'; import { Pipeline } from '../src/render/pipeline.js'; import { meshFrom } from '../src/render/shaders.js'; import { Geo, MAT } from '../src/core/kit.js';
+const q = new URLSearchParams(location.search), v3 = (s, d) => new THREE.Vector3(...(q.get(s) || d).split(',').map(Number)); const W = +(q.get('w') || 1400), H = +(q.get('h') || 800);
+window.__errors = []; addEventListener('error', (e) => __errors.push(e.message)); addEventListener('unhandledrejection', (e) => __errors.push(String(e.reason?.stack || e.reason))); const ce = console.error; console.error = (...a) => { __errors.push(a.map(String).join(' ').slice(0, 1800)); ce(...a); };
+const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); r.setPixelRatio(1); r.setSize(W, H); document.body.append(r.domElement);
+const one = (a) => { const t = new THREE.DataTexture(new Uint8Array(a), 1, 1); t.needsUpdate = true; return t; }; G.tSkyVis.value = one([140, 200, 255, 255]); G.tLamp.value = one([0, 128, 128, 255]);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(+(q.get('fov') || 35), W / H, .1, 4000); cam.position.copy(v3('cam', '8,4,10')); const BASE = +(q.get('base') ?? 1.2); cam.position.y += BASE; const AT = v3('at', '0,1,0'); AT.y += BASE; cam.lookAt(AT);
+const { noise3d } = await loadTextures(r); const sky = new Sky(r, noise3d); sky.setTime(+(q.get('hour') || 18.6)); if (q.get('sun')) { sky.sun.copy(v3('sun', '1,1,1')).normalize(); } sky.apply(0); scene.add(sky.dome);
+const pipe = new Pipeline(r, scene, cam); pipe.sky = sky; pipe.setSize(W, H); pipe.fin.uExp.value = +(q.get('exp') || .32);
+if (q.get('ground') !== '0') { const g = new Geo(); g.mat(MAT.paving, 0x8f8b83).quad([-300, 0, 300], [300, 0, 300], [300, 0, -300], [-300, 0, -300]); const gm = meshFrom(g); gm.position.y = BASE - .005; scene.add(gm); }
+const mod = await import(/* @vite-ignore */ q.get('m')); let out = await mod[q.get('f')](Object.fromEntries(q)); if (out instanceof Geo) { console.log('verts', out.vertexCount, 'tris', out.triangleCount); out = meshFrom(out, { double: q.get('double') === '1', leaf: q.get('leaf') === '1' }); }
+const root = out.isObject3D ? out : out.root || out.group; root.position.y += BASE; if (q.get('ry')) root.rotation.y = +q.get('ry'); scene.add(root); const t = +(q.get('anim') || 0); G.uTime.value = t; for (let i = 0; i < 3; i++) out.update?.(t + i / 60, 1 / 60);
+for (let i = 0; i < 3; i++) pipe.render(.016, { full: true }); console.log('calls', pipe.calls, 'tris', pipe.tris); window.__ready = true; window.__view = { scene, cam, pipe, sky, G, THREE, root, out };
+if (q.get('live')) r.setAnimationLoop((ms) => { G.uTime.value = ms / 1000; out.update?.(ms / 1000, 1 / 60); pipe.render(.016); });

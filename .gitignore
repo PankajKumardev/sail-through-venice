@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+dist/
+.DS_Store
+data/world_debug.json
+tests/shots/
+tests/report.json
+*.log

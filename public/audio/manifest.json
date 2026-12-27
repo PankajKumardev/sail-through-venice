@@ -1,0 +1,89 @@
+{
+ "bell_large": {
+  "duration": 11.0
+ },
+ "bell_medium": {
+  "duration": 8.5
+ },
+ "bell_small": {
+  "duration": 6.0
+ },
+ "birds": {
+  "start": 0.15,
+  "length": 46.0
+ },
+ "chime": {
+  "duration": 1.7
+ },
+ "crickets": {
+  "start": 0.15,
+  "length": 38.0
+ },
+ "gull1": {
+  "duration": 1.91
+ },
+ "gull2": {
+  "duration": 3.8
+ },
+ "gull3": {
+  "duration": 3.77
+ },
+ "gull4": {
+  "duration": 8.35
+ },
+ "knock1": {
+  "duration": 1.6
+ },
+ "knock2": {
+  "duration": 1.6
+ },
+ "murmur": {
+  "start": 0.15,
+  "length": 44.0
+ },
+ "night": {
+  "start": 0.15,
+  "length": 117.4304375
+ },
+ "oar1": {
+  "duration": 2.7
+ },
+ "oar2": {
+  "duration": 2.7
+ },
+ "oar3": {
+  "duration": 2.7
+ },
+ "oar4": {
+  "duration": 2.7
+ },
+ "peal": {
+  "duration": 23.0
+ },
+ "pigeons": {
+  "duration": 3.4
+ },
+ "rain": {
+  "start": 0.15,
+  "length": 32.0
+ },
+ "theme": {
+  "start": 0.15,
+  "length": 188.12683333333334
+ },
+ "thunder": {
+  "duration": 11.0
+ },
+ "vaporetto": {
+  "start": 0.15,
+  "length": 14.0
+ },
+ "wash": {
+  "start": 0.15,
+  "length": 30.0
+ },
+ "water": {
+  "start": 0.15,
+  "length": 40.0
+ }
+}

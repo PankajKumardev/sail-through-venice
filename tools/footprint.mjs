@@ -1,0 +1,8 @@
+// node tools/footprint.mjs <osm id|name regex> ... : prints OSM footprints in world metres (x east, z south), with tags, oriented box and neighbours' building:parts
+import fs from 'node:fs'; import { toWorld } from '../src/core/geo.js';
+const E = JSON.parse(fs.readFileSync(new URL('../data/raw/osm.json', import.meta.url))).elements; const r1 = (v) => Math.round(v * 10) / 10;
+const rings = (e) => (e.geometry ? [['outer', e.geometry]] : (e.members || []).filter((m) => m.geometry).map((m) => [m.role, m.geometry])).map(([k, g]) => [k, g.map((p) => toWorld(p.lat, p.lon).map(r1))]);
+for (const a of process.argv.slice(2)) { const re = /^\d+$/.test(a) ? null : new RegExp(a, 'i');
+  for (const e of E) { if (re ? !(re.test(e.tags?.name || '') && e.type !== 'node') : String(e.id) !== a) continue; const R = rings(e); if (!R.length) continue; const P = R.flatMap((r) => r[1]), xs = P.map((p) => p[0]), zs = P.map((p) => p[1]); const c = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2];
+    let best = null; for (let t = 0; t < 180; t++) { const q = t * Math.PI / 180, u = P.map((p) => p[0] * Math.cos(q) + p[1] * Math.sin(q)), v = P.map((p) => -p[0] * Math.sin(q) + p[1] * Math.cos(q)); const w = Math.max(...u) - Math.min(...u), h = Math.max(...v) - Math.min(...v); if (!best || w * h < best.a) best = { a: w * h, w: r1(w), h: r1(h), deg: t }; }
+    console.log(`\n# ${e.type} ${e.id} ${e.tags?.name || ''} centre=${c.map(r1)} obb=${best.w}x${best.h} axisDeg=${best.deg} (angle of the first obb side from +x toward +z)`); console.log(JSON.stringify(e.tags)); for (const [k, g] of R) console.log(k, JSON.stringify(g)); } }

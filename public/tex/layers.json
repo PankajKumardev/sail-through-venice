@@ -1,0 +1,80 @@
+[
+ {
+  "name": "plaster",
+  "asset": "blue_plaster_weathered",
+  "tint": true,
+  "size": 2.6
+ },
+ {
+  "name": "plasterPeel",
+  "asset": "white_rough_plaster",
+  "tint": true,
+  "size": 2.2
+ },
+ {
+  "name": "brick",
+  "asset": "medieval_red_brick",
+  "tint": false,
+  "size": 2.0
+ },
+ {
+  "name": "roof",
+  "asset": "clay_roof_tiles_02",
+  "tint": false,
+  "size": 2.5
+ },
+ {
+  "name": "stone",
+  "asset": "concrete_wall_003",
+  "tint": true,
+  "size": 3.0
+ },
+ {
+  "name": "ashlar",
+  "asset": "marble_01",
+  "tint": true,
+  "size": 1.8
+ },
+ {
+  "name": "paving",
+  "asset": "cobblestone_pavement",
+  "tint": true,
+  "size": 3.4
+ },
+ {
+  "name": "paintedWood",
+  "asset": "distressed_painted_planks",
+  "tint": true,
+  "size": 2.1
+ },
+ {
+  "name": "oldWood",
+  "asset": "weathered_planks",
+  "tint": false,
+  "size": 2.0
+ },
+ {
+  "name": "mahogany",
+  "asset": "rosewood_veneer1",
+  "tint": false,
+  "size": 2.4
+ },
+ {
+  "name": "moss",
+  "asset": "concrete_moss",
+  "tint": false,
+  "size": 2.5
+ },
+ {
+  "name": "grass",
+  "asset": "leafy_grass",
+  "tint": false,
+  "size": 2.6
+ },
+ {
+  "name": "bark",
+  "asset": "bark_willow",
+  "tint": false,
+  "size": 1.4
+ }
+]
